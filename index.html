@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1014" />
+  <meta name="description" content="Sahil Gunjal — Software Engineer. An interactive terminal portfolio featuring engineering, projects and experience." />
+  <title>Sahil Gunjal | Terminal Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1014'/%3E%3Ctext x='10' y='44' font-family='monospace' font-size='38' fill='%2369f0b5'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { color-scheme: dark; --bg: #091015; --surface: #101b21; --surface2: #14232a; --line: #29414a; --text: #dce8e7; --muted: #94a8a9; --accent: #69f0b5; --blue: #80bcff; --yellow: #e3ca83; --shadow: 0 30px 110px #0009; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% -20%, #143b37 0, transparent 47%), radial-gradient(ellipse at 0% 95%, #152735 0, transparent 40%), var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a { color: inherit; }
+    .shell { width: min(1100px, calc(100% - 48px)); margin: 0 auto; padding: 62px 0 42px; }
+    .topline { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 22px; color: var(--muted); font-size: 12px; letter-spacing: .06em; }
+    .brand { color: var(--accent); font-weight: 700; } .status { display: flex; align-items: center; gap: 8px; } .dot { background: var(--accent); width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 12px var(--accent); }
+    .heading { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-bottom: 28px; }
+    .eyebrow { color: var(--accent); font-size: 13px; margin: 0 0 12px; } h1 { font-size: clamp(34px, 6.6vw, 76px); line-height: 1; letter-spacing: -.075em; margin: 0 0 13px; font-weight: 750; } .subtitle { color: var(--muted); line-height: 1.65; margin: 0; font-size: clamp(12px, 1.45vw, 15px); max-width: 690px; }
+    .hero-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; } .hero-links a, .btn { text-decoration: none; border: 1px solid var(--line); padding: 10px 14px; border-radius: 8px; font-size: 12px; color: var(--text); background: #112027; transition: border-color .2s, transform .2s, background .2s; }
+    .hero-links a:hover, .btn:hover { border-color: var(--accent); background: #17352f; transform: translateY(-1px); }
+    .window { border: 1px solid #36525a; background: rgba(13, 23, 29, .95); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .window-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #142128; padding: 15px 20px; }
+    .traffic { display: flex; gap: 8px; align-items: center; } .traffic span { display: block; width: 11px; height: 11px; border-radius: 50%; background: #ee6a65; } .traffic span:nth-child(2) { background: #dfbd61; }.traffic span:nth-child(3) { background: #69bd86; }
+    .window-title { color: #a7b9b9; font-size: 12px; } .terminal-area { min-height: 445px; max-height: 70vh; overflow-y: auto; padding: 26px 28px 12px; scroll-behavior: smooth; scrollbar-color: #35545b transparent; scrollbar-width: thin; }
+    .line { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 11px; font-size: 13px; line-height: 1.8; } .prompt { color: var(--accent); } .path { color: var(--blue); } .muted { color: var(--muted); } .yellow { color: var(--yellow); } .strong { color: var(--text); font-weight: 700; } .section-label { color: var(--accent); font-weight: 700; letter-spacing: .05em; margin: 20px 0 10px; font-size: 13px; }
+    .intro-art { color: var(--accent); font-size: clamp(11px, 1.6vw, 14px); line-height: 1.55; white-space: pre; margin: 0 0 19px; }
+    .output-block { margin: 4px 0 18px; animation: appear .18s ease-out; } @keyframes appear { from { opacity: .3; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 18px; }
+    .result-card { border: 1px solid var(--line); background: #122128; border-radius: 9px; padding: 15px; min-width: 0; } .result-card h3 { margin: 0 0 8px; color: var(--text); font-size: 14px; } .result-card p { margin: 0 0 11px; color: var(--muted); font-size: 12px; line-height: 1.65; } .tagline { color: var(--yellow) !important; font-size: 11px !important; } .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .card-links a { color: var(--accent); border: 1px solid #386651; padding: 6px 9px; border-radius: 5px; text-decoration: none; font-size: 11px; } .card-links a:hover { background: #184337; }
+    .notice { color: var(--muted); font-size: 11px; line-height: 1.6; } .notice code { color: var(--blue); } .entry { margin: 0 0 17px; border-left: 2px solid #32564b; padding-left: 13px; } .entry-title { font-weight: 700; } .entry-meta { color: var(--yellow); font-size: 12px; margin: 4px 0; } .entry-desc { color: var(--muted); font-size: 12px; line-height: 1.65; margin: 4px 0; }
+    .skills { display: flex; gap: 8px; flex-wrap: wrap; margin: 9px 0 20px; } .skill { border: 1px solid #314950; color: #b3c8c9; border-radius: 4px; padding: 5px 8px; background: #17272e; font-size: 11px; }
+    .terminal-form { display: flex; gap: 10px; padding: 12px 28px 22px; align-items: center; } .terminal-form label { white-space: nowrap; color: var(--accent); font-size: 13px; } .terminal-form input { min-width: 0; width: 100%; border: 0; outline: 0; box-shadow: none; background: transparent; color: #f0f9f7; padding: 8px 0; border-radius: 0; font-size: 13px; caret-color: var(--accent); } .terminal-form input:focus-visible { outline: 0; } .terminal-form input::placeholder { color: #5f777b; } .terminal-form button { background: #244539; border: 1px solid #386651; color: var(--accent); border-radius: 6px; cursor: pointer; padding: 8px 12px; font-size: 12px; }
+    .commands { padding: 17px 0 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; } .commands .caption { color: var(--muted); margin-right: 8px; font-size: 11px; } .command-btn { cursor: pointer; background: #122027; color: #c2d1d0; border: 1px solid #29424a; border-radius: 7px; padding: 10px 13px; font-size: 12px; } .command-btn:hover, .command-btn:focus-visible { background: #1c3934; border-color: var(--accent); color: var(--accent); }
+    .footer { display: flex; justify-content: space-between; gap: 16px; color: #81979b; font-size: 11px; margin-top: 38px; border-top: 1px solid #263d44; padding-top: 18px; } .footer a { color: #a8c8c2; text-decoration: none; }
+    @media (max-width: 700px) { .shell { width: min(100% - 28px, 600px); padding: 25px 0 20px; } .topline { flex-wrap: wrap; font-size: 10px; } .heading { grid-template-columns: 1fr; gap: 18px; } .hero-links { justify-content: flex-start; } .hero-links a { padding: 10px 12px; } .window-bar { padding: 13px; } .terminal-area { padding: 19px 15px 5px; min-height: 390px; max-height: 62vh; } .result-grid { grid-template-columns: 1fr; } .terminal-form { padding: 10px 15px 16px; gap: 5px; } .terminal-form label { font-size: 11px; } .terminal-form input { font-size: 12px; } .line { font-size: 12px; } .commands { gap: 7px; } .commands .caption { width: 100%; } .command-btn { padding: 10px 11px; } .footer { flex-direction: column; gap: 8px; margin-top: 24px; } }
+    @media (max-width: 380px) { .terminal-form label { font-size: 10px; } .terminal-form button { padding: 8px; } .window-title { font-size: 10px; } .intro-art { font-size: 10px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline"><span class="brand">&gt;_ SAHIL.GUNJAL</span><span class="status"><span class="dot" aria-hidden="true"></span> SOFTWARE ENGINEER // ONLINE</span></div>
+    <section class="heading" aria-label="Introduction">
+      <div><p class="eyebrow">// HELLO, WORLD</p><h1>Sahil Gunjal<span style="color:var(--accent)">.</span></h1><p class="subtitle">Software Engineer building intelligent systems, reliable backend services, and scalable products. Explore my work through the terminal.</p></div>
+      <nav class="hero-links" aria-label="External links"><a href="https://github.com/SahilGunjal" target="_blank" rel="noopener noreferrer">↗ GitHub</a><a href="https://linkedin.com/in/sahilgunjal" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a><a href="resume.pdf" target="_blank" rel="noopener noreferrer">↓ Resume</a></nav>
+    </section>
+    <section class="window" aria-label="Interactive portfolio terminal">
+      <header class="window-bar"><div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div><span class="window-title">sahil@portfolio: ~ / bash</span><span style="font-size:11px;color:var(--accent)">● bash</span></header>
+      <div class="terminal-area" id="output" role="log" aria-live="polite" aria-label="Terminal output">
+        <pre class="intro-art" aria-hidden="true">  ____    _    _   _ ___ _
+ / ___|  / \  | | | |_ _| |
+ \___ \ / _ \ | |_| || || |
+  ___) / ___ \|  _  || || |___
+ |____/_/   \_\_| |_|___|_____|</pre>
+        <p class="line">Welcome to <span class="prompt">Sahil's terminal portfolio</span> <span class="muted">v1.0</span></p>
+        <p class="line muted">Type <span class="yellow">help</span> to explore, or use the shortcuts below.</p>
+        <p class="line"><span class="prompt">sahil@portfolio</span>:<span class="path">~</span>$ <span class="yellow">whoami</span></p>
+        <div class="output-block"><p class="line">Software Engineer <span class="muted">@ SquareTrade (Allstate Protection Plans)</span></p><p class="line muted">Working across backend engineering, payments, distributed systems & GenAI.</p><p class="line muted">Based in Denver, Colorado · MS Computer Science, RIT</p></div>
+      </div>
+      <form class="terminal-form" id="terminal-form" autocomplete="off"><label for="terminal-input">sahil@portfolio:~$</label><input id="terminal-input" name="command" aria-label="Enter command" placeholder="type a command..." spellcheck="false" autocapitalize="off" autocomplete="off" /><button type="submit" aria-label="Run command">↵ Run</button></form>
+    </section>
+    <nav class="commands" aria-label="Terminal command shortcuts"><span class="caption">QUICK COMMANDS</span><button class="command-btn" data-cmd="help">help</button><button class="command-btn" data-cmd="about">about</button><button class="command-btn" data-cmd="experience">experience</button><button class="command-btn" data-cmd="projects">projects</button><button class="command-btn" data-cmd="skills">skills</button><button class="command-btn" data-cmd="education">education</button><button class="command-btn" data-cmd="contact">contact</button><button class="command-btn" data-cmd="clear">clear</button></nav>
+    <footer class="footer"><span>© <span id="year"></span> Sahil Gunjal. Crafted with &lt;/&gt; and ☕</span><span>Built for <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> · Responsive by design</span></footer>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    'use strict';
+    const $ = s => document.querySelector(s);
+    const out = $('#output'); const input = $('#terminal-input');
+    const history = []; let historyIndex = 0;
+    const config = window.PORTFOLIO_LINKS || {};
+    const escapeHtml = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function safeUrl(value) { if (!value) return ''; try { const url = new URL(value, location.href); return ['https:', 'http:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } }
+    function links(items) { const valid = items.filter(([, url]) => safeUrl(url)); return valid.length ? `<div class="card-links">${valid.map(([label, url])=>`<a href="${escapeHtml(safeUrl(url))}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(label)}</a>`).join('')}</div>` : ''; }
+    function card(title, stack, summary, items) { return `<article class="result-card"><h3>${escapeHtml(title)}</h3><p class="tagline">${escapeHtml(stack)}</p><p>${escapeHtml(summary)}</p>${links(items)}</article>`; }
+    const commands = {
+      help: () => `<p class="section-label">AVAILABLE COMMANDS</p><p class="line"><span class="prompt">about</span>       Short introduction</p><p class="line"><span class="prompt">experience</span>  Work history</p><p class="line"><span class="prompt">projects</span>    Selected projects + demo/video links</p><p class="line"><span class="prompt">skills</span>      Technical toolkit</p><p class="line"><span class="prompt">education</span>   Academic background</p><p class="line"><span class="prompt">contact</span>     Get in touch</p><p class="line"><span class="prompt">resume</span>      Open resume PDF</p><p class="line"><span class="prompt">clear</span>       Clear terminal</p><p class="line muted">Tip: ↑ / ↓ for command history · Tab to autocomplete.</p>`,
+      about: () => `<p class="section-label">ABOUT ME</p><p class="line">Hey, I'm <span class="strong">Sahil</span> 👋</p><p class="line muted">I am a software engineer focused on building useful products, with experience in backend services, distributed payment systems, enterprise integrations and AI-powered workflows.</p><p class="line muted">Currently at SquareTrade (Allstate Protection Plans), previously at Paychex and Xceed Imagination.</p><p class="line">Interests: <span class="yellow">Backend · Distributed Systems · Cloud · GenAI</span></p>`,
+      experience: () => `<p class="section-label">WORK EXPERIENCE</p><div class="entry"><div class="entry-title">SquareTrade (Allstate Protection Plans) · Associate Software Engineer</div><div class="entry-meta">Feb 2025 – Present · Denver, CO</div><p class="entry-desc">Building LLM-powered warranty payout experiences, global payment integrations, event-driven workflows and Salesforce automations.</p></div><div class="entry"><div class="entry-title">Paychex · Software Engineer Intern</div><div class="entry-meta">May 2024 – Dec 2024 · Rochester, NY</div><p class="entry-desc">Developed Spring microservices, data validation automation and large-scale SQL performance improvements.</p></div><div class="entry"><div class="entry-title">Xceed Imagination · Software Developer Intern</div><div class="entry-meta">Nov 2021 – Mar 2022 · Pune, India</div><p class="entry-desc">Built a secure document-sharing product using React, Django and Keycloak.</p></div>`,
+      projects: () => `<p class="section-label">SELECTED PROJECTS</p><p class="line muted">A quick snapshot — open the source, live demo or walkthrough for the full story.</p><div class="result-grid">${card('ServiceMart', 'Spring Boot · Angular · Docker · Kubernetes', 'Real-time inventory management powered by microservices.', [['GitHub',config.serviceMart?.github],['Live demo',config.serviceMart?.demo],['Video',config.serviceMart?.video]])}${card('Attendance Automation', 'AWS · Terraform · Rekognition · Lambda', 'Cloud-powered attendance tracking from classroom photos.', [['GitHub',config.attendance?.github],['Live demo',config.attendance?.demo],['Video',config.attendance?.video]])}${card('IMDB Data Analysis', 'Python · PostgreSQL · MongoDB · Spark', 'Large-scale data exploration and analytics across 21M records.', [['GitHub',config.imdb?.github],['Live demo',config.imdb?.demo],['Video',config.imdb?.video]])}</div><p class="notice">Project links are editable in <code>config.js</code>. Empty links stay hidden until added.</p>`,
+      skills: () => `<p class="section-label">TECH STACK</p>${[['Languages','Python','Java','C/C++','JavaScript','SQL'],['Backend & Frontend','Spring Boot','React','Angular','Django','Flask','Node.js'],['Data & Messaging','PostgreSQL','MongoDB','MySQL','Kafka','RabbitMQ'],['Cloud & DevOps','AWS','Azure','Docker','Kubernetes','Jenkins','Terraform']].map(([heading,...tags])=>`<p class="line yellow">${escapeHtml(heading)}</p><div class="skills">${tags.map(s=>`<span class="skill">${escapeHtml(s)}</span>`).join('')}</div>`).join('')}`,
+      education: () => `<p class="section-label">EDUCATION</p><div class="entry"><div class="entry-title">Rochester Institute of Technology</div><div class="entry-meta">MS Computer Science · Aug 2022 – May 2025</div><p class="entry-desc">Rochester, New York · GPA: 3.85/4.00</p></div><div class="entry"><div class="entry-title">Pune Institute of Computer Technology</div><div class="entry-meta">Bachelor's in Information Technology · Aug 2018 – Jun 2022</div><p class="entry-desc">Pune, India · CGPA: 9.68/10.00</p></div>`,
+      contact: () => `<p class="section-label">LET'S CONNECT</p><p class="line">I'm always open to interesting engineering conversations.</p><div class="result-card"><p>📧 <a href="mailto:sahil.gunjal0903@gmail.com">sahil.gunjal0903@gmail.com</a></p><p>💼 <a href="https://linkedin.com/in/sahilgunjal" target="_blank" rel="noopener noreferrer">linkedin.com/in/sahilgunjal</a></p><p>⌘ <a href="https://github.com/SahilGunjal" target="_blank" rel="noopener noreferrer">github.com/SahilGunjal</a></p></div>`,
+      resume: () => `<p class="line">↗ <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Open my resume (PDF)</a></p>`,
+    };
+    function run(raw) {
+      const cmd = raw.trim().toLowerCase(); if (!cmd) return;
+      history.push(raw.trim()); historyIndex = history.length;
+      if (cmd === 'clear') { out.innerHTML = ''; input.value = ''; return; }
+      const line = document.createElement('p'); line.className = 'line';
+      line.innerHTML = `<span class="prompt">sahil@portfolio</span>:<span class="path">~</span>$ ${escapeHtml(raw.trim())}`; out.append(line);
+      const block = document.createElement('div'); block.className = 'output-block';
+      block.innerHTML = commands[cmd] ? commands[cmd]() : `<p class="line yellow">Command not found: ${escapeHtml(raw.trim())}</p><p class="line muted">Type <span class="prompt">help</span> for available commands.</p>`;
+      out.append(block); input.value = ''; out.scrollTop = out.scrollHeight;
+    }
+    $('#terminal-form').addEventListener('submit', e => { e.preventDefault(); run(input.value); input.focus(); });
+    document.querySelectorAll('[data-cmd]').forEach(button => button.addEventListener('click', () => { run(button.dataset.cmd); input.focus({preventScroll:true}); }));
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp') { e.preventDefault(); historyIndex = Math.max(0, historyIndex - 1); input.value = history[historyIndex] ?? ''; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); historyIndex = Math.min(history.length, historyIndex + 1); input.value = history[historyIndex] ?? ''; }
+      if (e.key === 'Tab') { const matches = Object.keys(commands).concat('clear').filter(c=>c.startsWith(input.value.trim().toLowerCase())); if (matches.length === 1) { e.preventDefault(); input.value = matches[0]; } }
+    });
+    $('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
